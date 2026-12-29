@@ -1,0 +1,24 @@
+# Mount entries + separate _image raw entries (kansas pattern).
+# Raw _image entries are what Install Image / dd need; mount entries alone
+# map logical partitions read-only -> dd Operation not permitted.
+/system            ext4  /dev/block/mapper/system       flags=display=system;slotselect;logical;backup=1;wipeingui
+/system_image      emmc  /dev/block/mapper/system       flags=display=system_image;slotselect;logical;backup=1;flashimg=1
+/system_ext        ext4  /dev/block/mapper/system_ext   flags=display=system_ext;slotselect;logical;backup=1;wipeingui
+/system_ext_image  emmc  /dev/block/mapper/system_ext   flags=display=system_ext_image;slotselect;logical;backup=1;flashimg=1
+/vendor            erofs /dev/block/mapper/vendor       flags=display=vendor;slotselect;logical;backup=1;wipeingui
+/vendor_image      emmc  /dev/block/mapper/vendor       flags=display=vendor_image;slotselect;logical;backup=1;flashimg=1
+/product           ext4  /dev/block/mapper/product      flags=display=product;slotselect;logical;backup=1;wipeingui
+/product_image     emmc  /dev/block/mapper/product      flags=display=product_image;slotselect;logical;backup=1;flashimg=1
+/vendor_dlkm       erofs /dev/block/mapper/vendor_dlkm  flags=display=vendor_dlkm;slotselect;logical;backup=1;wipeingui
+/vendor_dlkm_image emmc  /dev/block/mapper/vendor_dlkm  flags=display=vendor_dlkm_image;slotselect;logical;backup=1;flashimg=1
+/system_dlkm       erofs /dev/block/mapper/system_dlkm  flags=display=system_dlkm;slotselect;logical;backup=1;wipeingui
+/system_dlkm_image emmc  /dev/block/mapper/system_dlkm  flags=display=system_dlkm_image;slotselect;logical;backup=1;flashimg=1
+/boot              emmc  /dev/block/by-name/boot        flags=display=boot;slotselect;backup=1;flashimg=1
+/init_boot         emmc  /dev/block/by-name/init_boot   flags=display=init_boot;slotselect;backup=1;flashimg=1
+/vendor_boot       emmc  /dev/block/by-name/vendor_boot flags=display=vendor_boot;slotselect;backup=1;flashimg=1
+/dtbo              emmc  /dev/block/by-name/dtbo        flags=display=dtbo;slotselect;backup=1;flashimg=1
+/vbmeta            emmc  /dev/block/by-name/vbmeta      flags=display=vbmeta;slotselect;backup=1;flashimg=1
+/logo              emmc  /dev/block/by-name/logo        flags=display=logo;slotselect;backup=1;flashimg=1
+/metadata          f2fs  /dev/block/by-name/metadata    flags=display=metadata;backup=1
+/external_sd       auto  /dev/block/mmcblk1p1  /dev/block/mmcblk1  flags=display="MicroSD";storage;wipeingui;removable
+/usb-otg           auto  /dev/block/sda1      /dev/block/sda      flags=display="USB-OTG";storage;wipeingui;removable
