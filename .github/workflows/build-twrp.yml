@@ -61,7 +61,7 @@ jobs:
       - name: Restore ccache
         uses: actions/cache@v4
         with:
-          path: ~/.ccache
+          path: ${{ github.workspace }}/.ccache
           key: twrp-nevada-ccache-${{ github.sha }}
           restore-keys: |
             twrp-nevada-ccache-
@@ -96,6 +96,7 @@ jobs:
         env:
           USE_CCACHE: "1"
           CCACHE_EXEC: /usr/bin/ccache
+          CCACHE_DIR: ${{ github.workspace }}/.ccache
           ALLOW_MISSING_DEPENDENCIES: "true"
         run: |
           ccache -M 10G || true
