@@ -94,7 +94,7 @@ jobs:
       - name: Build vendorbootimage
         working-directory: twrp
         env:
-          USE_CCACHE: "1"
+          USE_CCACHE: "0"
           CCACHE_EXEC: /usr/bin/ccache
           CCACHE_DIR: ${{ github.workspace }}/.ccache
           ALLOW_MISSING_DEPENDENCIES: "true"
