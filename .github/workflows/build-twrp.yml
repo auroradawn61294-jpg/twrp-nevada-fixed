@@ -95,11 +95,9 @@ jobs:
         working-directory: twrp
         env:
           USE_CCACHE: "0"
-          CCACHE_EXEC: /usr/bin/ccache
-          CCACHE_DIR: ${{ github.workspace }}/.ccache
           ALLOW_MISSING_DEPENDENCIES: "true"
         run: |
-          ccache -M 10G || true
+          true
           set +u
           source build/envsetup.sh
           lunch twrp_nevada-eng
